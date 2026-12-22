@@ -460,7 +460,7 @@ Nínú session ìbánisọ̀rọ̀:
 
 ## Awọn iṣẹ ṣiṣe pipẹ
 
-Awọn aiyipada OmniRoute meji le ṣe ipalọlọ ipalọlọ awọn akoko Codex CLI pupọ-wakati. Bẹni ko si eto Codex CLI kan — mejeeji n gbe ni ẹgbẹ OmniRoute. Awọn olumulo ti n ṣikiri atunto kan lati awọn aṣoju ti oke ti awọn akọọlẹ pin ati mu awọn gige gige ṣiṣẹ nigbagbogbo kọlu mejeeji ati pari OmniRoute “ko le ṣeduro igba pipẹ.”
+Awọn aiyipada OmniRoute meji le ṣe ipalọlọ ipalọlọ awọn akoko Codex CLI pupọ-wakati. Bẹni ko si eto Codex CLI kan — mejeeji n gbe ni ẹgbẹ OmniRoute. Awọn olumulo ti n ṣikiri atunto kan lati awọn aṣoju ti oke ti o pin awọn akọọlẹ ati mu awọn gige gige ṣiṣẹ nigbagbogbo kọlu mejeeji ati pari OmniRoute “ko le ṣeduro igba pipẹ.”
 
 | Aisan                                                                               | O ṣeeṣe fa                                                          | Knob                     |
 | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------ |
@@ -480,6 +480,8 @@ Awọn ijiroro ti o jọmọ: [#7126](https://github.com/cheaper-inference/OmniR
 
 > Fun lorukọmii ni #7274 lati Codex-nikan `codexSessionAffinityTtlMs`. Bọtini ohun-ini jẹ ṣi gba bi inagijẹ kika-nikan; awọn atunto tuntun yẹ ki o lo `sessionAffinityTtlMs`. Affinity bayi kan si** eyikeyi** Olupese ni kete ti TTL ba wa loke `0`, kii ṣe Codex — nikan wo [`docs/architecture/RESILIENCE_GUIDE.md`](../architecture/RESILIENCE_GUIDE.md) → Ibaṣepọ Ikoni.
 
+> **Qoder ati awọn olupese miiran.** Eto naa jẹ agbaye ati pe a tọju pin fun olupese, nitorinaa TTL loke `0` tun tọju akọọlẹ Qoder kan fun igba kan. OmniRoute gba bọtini igba lati akọsori igba (`x-session-id`, `x-codex-session-id`, `x-omniroute-session`, `x-claude-code-session-id`), lati ara (`metadata.session_id`, `conversation_id`, `session_id`, `prompt_cache_key`), tabi ohun miiran lati hash ti ifiranṣẹ olumulo akọkọ. Pẹlu TTL ni `0` (aiyipada), konbo le fi iyipada kọọkan ranṣẹ si akọọlẹ Qoder ti o yatọ, ati iyipada ti o lọ si akọọlẹ miiran padanu kaṣe kiakia ti akọkọ. Lori PAT gbigbe OmniRoute bẹrẹ ilana `qodercli` tuntun fun ibeere kọọkan, nitorinaa ijora tọju akọọlẹ naa ṣugbọn kii ṣe igba alabara Qoder. Wo [Qoder ninu Itọsọna Olupese](../getting-started/PROVIDERS-GUIDE.md#qoder-choose-the-credential-transport).
+
 **Kini adehun nigbati o duro ni 0**
 
 Gbogbo iyipada ti ibaraẹnisọrọ Codex olona-pupọ jẹ ipalọlọ ni ominira nipasẹ ilana konbo ti nṣiṣe lọwọ ati pe o le de lori a** o yatọ si iroyin fun Tan** . Iyẹn fọ igba oke / itesiwaju kaṣe-kiakia. OmniRoute nikan ṣe imọran awọn akọle igba Codex (`x-codex-session-id` / `x-session-id` / `x-omniroute-session`) ati awọn aaye ara gẹgẹbi `prompt_cache_key` / `session_id` nigbati TTL ba tobi ju `0` (`extractSessionAffinityKey` ni `src/sse/services/auth.ts`).
@@ -494,7 +496,7 @@ Gbogbo iyipada ti ibaraẹnisọrọ Codex olona-pupọ jẹ ipalọlọ ni omin
 | Moju / ~ 12h              | `43200` (12h)               | `43200000`             |
 | Ni kikun ọjọ              | `86400` (wakati 24, o pọju) | `86400000`             |
 
-Jade-inu ti wa ni moomo: disabling ijora ojurere fifuye-iwontunwonsi kọja awọn iroyin; jẹ ki o ṣe ojurere itesiwaju fun igba aṣoju gigun kan. Itọsọna yii ṣe** kii ṣe** yi awọn oniṣẹ — aiyipada ti nṣiṣẹ awọn iṣẹ-ṣiṣe Codex gigun gbọdọ jade.
+Ijade-inu jẹ mọọmọ: disabling ijora ṣe ojurere fifuye-iwọntunwọnsi kọja awọn akọọlẹ; jẹ ki o ṣe ojurere itesiwaju fun igba aṣoju gigun kan. Itọsọna yii ṣe** kii ṣe** yi awọn oniṣẹ — aiyipada ti nṣiṣẹ awọn iṣẹ-ṣiṣe Codex gigun gbọdọ jade wọle.
 
 ### 2. Sisan laišišẹ aago — maṣe pa awọn iyipada ti o dakẹ
 

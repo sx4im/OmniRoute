@@ -66,7 +66,7 @@ REDIS_KEY_PREFIX=omniroute:
 
 ### 1. Tilkoblingspool / klientalternativer (ioredis `Redis` konstruktør)
 
-Den nåværende koden lager en enkelt `new Redis(url)` uten egendefinerte alternativer. For produksjon av multi-replika-distribusjoner, send en klientfabrikk i koden eller pakk inn `getRedisClient()`:
+Den gjeldende koden lager en enkelt `new Redis(url)` uten egendefinerte alternativer. For produksjons-multi-replika-distribusjoner, send en klientfabrikk i koden eller wrap `getRedisClient()`:
 
 ```typescript
 const redis = new Redis(REDIS_URL, {
@@ -86,7 +86,7 @@ const redis = new Redis(REDIS_URL, {
 
 - `maxRetriesPerRequest: null` + `retryStrategy` — foretrukket for produksjon slik at forbigående Redis -omstarter ikke umiddelbart mislykkes hver forespørsel. Tilbakeslaget i minnet i `checkRateLimit()` absorberer feilbanen.
 - `lazyConnect: true` — unngår en oppstartsavhengighet av at Redis er oppe før serveren begynner å akseptere tilkoblinger.
-- `enableAutoPipelining: true` — reduserer rundturer for samtidige rate-limit-kontroller; fordelaktig ved > 50 RPS på en enkelt tilkobling.
+- `enableAutoPipelining: true` — reduserer rundturer for samtidige rategrensekontroller; fordelaktig ved > 50 RPS på en enkelt tilkobling.
 
 ### 2. Redis serverkonfigurasjon (`redis.conf`)
 
@@ -114,11 +114,11 @@ activedefrag yes                     # auto‑defragment when fragmentation >10%
 
 ### 3. Docker Compose Settings
 
-Prod compose (`docker-compose.prod.yml`) bruker `redis:8.6.2-alpine`. Legge til:
+Prod compose (`docker-compose.prod.yml`) bruker `redis:8.8.5-alpine`. Legge til:
 
 ```yaml
 redis:
-  image: redis:8.6.2-alpine
+  image: redis:8.8.5-alpine
   command:
     [
       "redis-server",
@@ -143,7 +143,7 @@ redis:
 
 **Enkel Redis for alle kopier** — rate-limiter Lua-skriptet avhenger av et enkelt autoritativt nøkkelrom. Flere Redis forekomster bak replikaer ville miste atomitet og doble budsjettet. Bruk en enkelt Redis (eller Redis Sentinel-klynge med failover) for alle applikasjonsreplikaer.
 
-**Antall tilkoblinger:** Hver applikasjonsreplika åpnes** 2 TCP -tilkoblinger** til Redis (rate limiter client + quota store client). Ved 10 replikaer → 20 tilkoblinger, godt innenfor standard Redis forekomstens 10k tilkoblingstak.
+**Antall tilkoblinger:** Hver applikasjonsreplika åpnes** 2 TCP -tilkoblinger** til Redis (rate limiter client + quota store client). Ved 10 replikaer → 20-tilkoblinger, godt innenfor en standard Redis forekomsts 10k tilkoblingstak.
 
 ### 5. Overvåking
 
@@ -197,7 +197,7 @@ flowchart LR
 | `src/lib/db/apiKeys.ts`            | Auth cache — Redis→SQLite fallback                           |
 | `src/lib/quota/redisQuotaStore.ts` | Separat Redis klient for valgfri kvotebutikk                 |
 | `src/lib/quota/storeFactory.ts`    | Bytter mellom `sqlite` og `redis` -kvotedrivere              |
-| `docker-compose.prod.yml`          | Prod Redis beholder (bilde `redis:8.6.2-alpine`)             |
+| `docker-compose.prod.yml`          | Prod Redis beholder (bilde `redis:8.8.5-alpine`)             |
 | `.env.example`                     | Redis env vars dokumentasjon                                 |
 | `src/app/api/local/redis/`         | API ruter for dev container orkestrering                     |
 | `bin/cli/commands/redis.mjs`       | CLI -kommandoer for dev container orkestrering               |

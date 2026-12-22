@@ -4,15 +4,15 @@
 
 ---
 
-**OmniCopilot** yana ƙara ƙirar taɗi OmniRoute ɗinku da haɗakarwa zuwa ga ɗan asalin Copilot Chat mai zaɓin ƙira. Yi amfani da taɗi na editan da ke akwai da tafiyar aiki na wakili, tare da kiran kayan aiki da hangen nesa lokacin da zaɓin ƙirar ke goyan bayan.
+**OmniCopilot** yana ƙara ƙirar taɗi OmniRoute ɗinku da haɗakarwa zuwa ga ɗan asalin Copilot Chat mai zaɓin ƙira. Yi amfani da taɗi na editan da ke akwai da gudanawar aiki, tare da kiran kayan aiki da hangen nesa lokacin da zaɓin ƙirar ke goyan bayan.
 
 |                        |                                                                                                                                          |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | **Shigar ( code VS )** | [Kasuwa → `diegosouzapw.omnicopilot`](https://marketplace.visualstudio.com/items?itemName=diegosouzapw.omnicopilot)                      |
 | **Shigar (Buɗe VSX)**  | [Buɗe VSX](https://open-vsx.org/extension/diegosouzapw/omnicopilot) — yana buƙatar mai ba da samfur-harshe masu jituwa da kuma taɗi APIs |
 | **Source / al'amurra** | [github.com/cheaper-inference/OmniCopilot](https://github.com/cheaper-inference/OmniCopilot) (MIT)                                       |
-| **Ana bukata**         | VS Code 1.104 + (1.122 + don amfani da shi ba tare da shigar GitHub ko shirin Copilot ba)                                                |
-| **Sakin na yanzu**     | OmniCopilot v1.5.3 akan shagunan biyu (an saki 2026-11-29)                                                                               |
+| **Ana bukata**         | Lambar VS 1.104 + (1.122 + don amfani da shi ba tare da shigar GitHub ko shirin Copilot ba)                                              |
+| **Sakin na yanzu**     | OmniCopilot v1.5.5 akan duka shagunan biyu (an saki 2026-12-13)                                                                          |
 
 Ajiye hoton hoto a kunne** 2026-12-02 (13:25 UTC)** , saki na yanzu:** 54,469 Kasuwa shigarwa** kuma** 23,856 Buɗe zazzagewar VSX** . Waɗannan su ne ma'auni daban-daban na kantin sayar da kayayyaki, ba haɗakar adadin mai amfani ba. Tushen: [Kasuwa](https://marketplace.visualstudio.com/items?itemName=diegosouzapw.omnicopilot) da [Buɗe VSX API](https://open-vsx.org/api/diegosouzapw/omnicopilot/latest).
 

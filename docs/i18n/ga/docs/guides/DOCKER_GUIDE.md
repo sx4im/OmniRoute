@@ -231,34 +231,34 @@ Ní mholtar **Redis a dhíchumasú** (díghrádóidh an teorantóir ráta go dt�
 docker compose up -d --scale redis=0
 ```
 
-## Compose Táirgthe
+## Táirgeadh Cum
 
-Le haghaidh léargas táirgthe leithlisithe a ritheann taobh leis an timpeallacht forbartha, úsáid `docker-compose.prod.yml`.
+Le haghaidh pictiúr táirgeachta scoite ag rith taobh le dev, bain úsáid as `docker-compose.prod.yml`.
 
-| Sonra                         | Luach                                                                                    |
-| ----------------------------- | ---------------------------------------------------------------------------------------- |
-| Comhad                        | `docker-compose.prod.yml`                                                                |
-| Port réamhshocraithe an deais | `PROD_DASHBOARD_PORT=20130` (mapáilte chuig `${DASHBOARD_PORT:-20128}` inmheánach)       |
-| Port réamhshocraithe API      | `PROD_API_PORT=20131`                                                                    |
-| Íomhá                         | `omniroute:prod` (tógtha ón sprioc `runner-cli`)                                         |
-| Coimeádán Redis               | `omniroute-redis-prod` (`redis:8.6.2`, imleabhar tiomnaithe `redis-prod-data`)           |
-| Imleabhar sonraí              | `omniroute-prod-data` (ainmnithe, marthanach thar atógálacha)                            |
-| Seiceálacha sláinte           | `node healthcheck.mjs` + `redis-cli ping`, agus `depends_on` geataithe ar shláinte Redis |
+| Sonraigh                     | Luach                                                                             |
+| ---------------------------- | --------------------------------------------------------------------------------- |
+| Comhad                       | `docker-compose.prod.yml`                                                         |
+| Port painéal réamhshocraithe | `PROD_DASHBOARD_PORT=20130` (mapáilte go `${DASHBOARD_PORT:-20128}` inmheánach )  |
+| Port réamhshocraithe API     | `PROD_API_PORT=20131`                                                             |
+| Íomhá                        | `omniroute:prod` (tógtha ón sprioc `runner-cli` )                                 |
+| coimeádán Redis              | `omniroute-redis-prod` (`redis:8.8.5`, toirt `redis-prod-data` tiomnaithe)        |
+| Toirt sonraí                 | `omniroute-prod-data` (ainmnithe, fós ann trasna na n-aththógálacha)              |
+| Seiceálacha sláinte          | `node healthcheck.mjs` + `redis-cli ping`, le `depends_on` gafa ar shláinte Redis |
 
-Conas é a úsáid:
+Conas a úsáid:
 
 ```bash
-# Tóg agus tosaigh an chruach táirgthe
+# Build & start the production stack
 docker compose -f docker-compose.prod.yml up -d --build
 
-# Sruthaigh na logaí
+# Stream logs
 docker compose -f docker-compose.prod.yml logs -f
 
-# Leag síos í (coinnigh na himleabhair)
+# Tear down (keep volumes)
 docker compose -f docker-compose.prod.yml down
 ```
 
-Ritheann an chruach táirgthe go comhthreomhar leis an compose forbartha (ainmneacha coimeádán, poirt agus imleabhair éagsúla), mar sin is féidir leat leanúint den atriall go háitiúil fad a fhanann an córas táirgthe ag rith.
+Ritheann an chairn táirgí ag an am céanna leis an cumadóireacht dev (ainmneacha coimeádán éagsúla, calafoirt, agus toirt), ionas gur féidir leat a choinneáil iterating go háitiúil fad a fhanann táirgeadh suas.
 
 ## Céimeanna Dockerfile
 
@@ -442,7 +442,7 @@ volumes:
   omniroute-data:
 ```
 
-Socraíonn Caddy na ceanntásca caighdeánacha seolta ar aghaidh don choimeádán in aghaidh an tsrutha. úsáideann OmniRoute `NEXT_PUBLIC_BASE_URL` mar bhunús canónach poiblí le haghaidh aisghlaonna OAuth agus naisc phoiblí ginte; scríobhann painéal fíordheimhnithe úsáideann iarratais den bhunadh céanna móide cosaint CSRF atá faoi cheangal seisiúin. Ná cumasaigh `OMNIROUTE_TRUST_PROXY` ach le haghaidh ard-imlonnaithe nuair is mian leat d'aon ghnó OmniRoute an tionscnamh poiblí a dhíorthú ó cheanntásca iontaofa ar aghaidh seachas cumraíocht shainráite.
+Socraíonn Caddy na ceanntásca caighdeánacha seolta ar aghaidh don choimeádán in aghaidh an tsrutha. úsáideann OmniRoute `NEXT_PUBLIC_BASE_URL` mar bhunús canónach poiblí le haghaidh aisghlaonna OAuth agus naisc phoiblí ginte; scríobhann painéal fíordheimhnithe úsáideann iarratais den bhunadh céanna móide cosaint CSRF atá faoi cheangal seisiúin. Ná cumasaigh `OMNIROUTE_TRUST_PROXY` ach amháin le haghaidh ard-imlonnaithe nuair is mian leat d'aon ghnó OmniRoute an tionscnamh poiblí a dhíorthú ó cheanntásca iontaofa ar aghaidh seachas cumraíocht shainráite.
 
 ## Tollán Tapa Cloudflare
 

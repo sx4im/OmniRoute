@@ -485,13 +485,12 @@ scripts/
 | `cli-tools-manifest.json`                | Μανιφέστο ενσωματωμένων εργαλείων CLI (`bin/cli/cli-manifest.mjs`)                                                                      |
 | `alibaba-free-tier-allowlist.json`       | Λίστα επιτρεπόμενων μοντέλων Alibaba free-tier                                                                                          |
 | `ci/toolchain.json`                      | εκδόσεις CI toolchain                                                                                                                   |
-| `quality/quality-baseline.json`          | Πολυμετρική γραμμή βάσης καστάνιας (κάλυψη, προειδοποιήσεις, διπλασιασμός,…)                                                            |
+| `quality/quality-baseline.json`          | Πολυμετρική γραμμή βάσης καστάνιας (κάλυψη, προειδοποιήσεις, αντιγραφή,…)                                                               |
 | `quality/*-baseline.json`                | Παγωμένες γραμμές βάσης για μεμονωμένες πύλες (πολυπλοκότητα, διπλασιασμός, μέγεθος αρχείου, φέτες ελέγχου τύπου, ανακάλυψη δοκιμής, …) |
 | `quality/*-allowlist.json`               | Λίστες επιτρεπόμενων πυλών (εξαρτήσεις, άδειες, απόδοση AI, δοκιμές ξεχασμένων αδελφών,…)                                               |
 | `quality/eslint-suppressions.json`       | Παγωμένες καταστολές ESLint που εφαρμόζονται από `npm run lint`                                                                         |
 | `quality/gate-manifest.json`             | Το μανιφέστο πύλης ελέγχθηκε από `scripts/quality/gate-manifest.mjs`                                                                    |
 | `quality/vitest-exclusions.json`         | Απογραφή καραντίνας για `vitest.quarantine.config.ts`                                                                                   |
-| `quality/skill-templates/`               | Κανονικά πρότυπα SKILL.md ελεγμένα από `scripts/quality/check-skill-contract.mjs`                                                       |
 | `quality/release-acceptance.schema.json` | Σχήμα αποδείξεων έκδοσης-αποδοχής — βλέπε [QUALITY_EVIDENCE_CONTRACT.md](QUALITY_EVIDENCE_CONTRACT.md)                                  |
 | `release/`                               | Συμφωνίες καταγραφής αλλαγών και το εγγενές μανιφέστο wreq-js, απόθεμα αδειών και ειδοποιήσεις                                          |
 

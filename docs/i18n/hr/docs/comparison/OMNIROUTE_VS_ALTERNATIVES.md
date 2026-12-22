@@ -11,7 +11,7 @@ Objektivna usporedba značajki s popularnim open-source AI usmjerivačima.
 | Značajka                                                  |                     OmniRoute 3.8                     |      LiteLLM 1.x      | OpenRouter (SaaS) | Portključ  |
 | --------------------------------------------------------- | :---------------------------------------------------: | :-------------------: | :---------------: | :--------: |
 | **Pružatelji usluga**                                     |                        **329**                        |         ~100          |        ~50        |    ~30     |
-| **Davatelji s besplatnim pristupom**                      |             **50 sa slobodnim pristupom**             |          n/a          |    prolaz kroz    |    n/a     |
+| **Davatelji s besplatnim pristupom**                      |             **78 sa slobodnim pristupom**             |          n/a          |    prolaz kroz    |    n/a     |
 | **Samodomaćin**                                           |                          ✅                           |          ✅           |        ❌         | ⚠ plaćeno  |
 | **OAuth kataloški unosi**                                 |                        **23**                         |      djelomičan       |        ❌         |     ❌     |
 | **Auto-zamjenske kombinacije**                            |                   **22 strategije**                   | na temelju prioriteta | na razini razine  | ponderiran |
@@ -28,7 +28,7 @@ Objektivna usporedba značajki s popularnim open-source AI usmjerivačima.
 | **TLS otisak prsta (JA3/JA4)**                            |                      ✅ wreq-js                       |          ❌           |        ❌         |     ❌     |
 | **Eval okvir**                                            |                      ✅ ugrađen                       |          ❌           |        ❌         | ⚠ plaćeno  |
 | **MITM proxy (presreće Cursor/Antigravity)**              |                   ✅ više platformi                   |          ❌           |        ❌         |     ❌     |
-| **CLI sa sistemskom trakom (bez Electron)**               |                          ✅                           |          ❌           |        n/a        |    n/a     |
+| **CLI sa sistemskom paletom (bez Electron)**              |                          ✅                           |          ❌           |        n/a        |    n/a     |
 | **CLI strojna ID automatska autentifikacija**             |                          ✅                           |          ❌           |        n/a        |    n/a     |
 | **Nadzorna ploča**                                        |                      Next.js 16                       |        osnovni        |     vlasnički     | vlasnički  |
 | **i18n**                                                  |                   **67 lokaliteta**                   |          ❌           |        ❌         |     ⚠      |
@@ -38,10 +38,10 @@ Objektivna usporedba značajki s popularnim open-source AI usmjerivačima.
 
 ## Kada odabrati OmniRoute
 
-- Vi sami domaćin i želite** maksimalnu pokrivenost pružatelja usluga** (540 pružatelja usluga, 50 s besplatnim pristupom)
+- Vi sami domaćin i želite** maksimalnu pokrivenost pružatelja usluga** (540 pružatelja usluga, 78 s besplatnim pristupom)
 - Trebate a** ugrađeni MCP poslužitelj** (LLM alati, memorija, vještine izložene kao alati)
 - Vama treba**A2A protokol** za tijekove rada između agenta
-- želite** skrivenost otiska prsta** (JA3/JA4) kako bi se izbjeglo otkrivanje od strane uzvodnog CAPTCHAs
+- želite** skriveni otisak prsta** (JA3/JA4) kako bi se izbjeglo otkrivanje od strane uzvodnog CAPTCHAs
 - Vama treba** značajke poduzeća** (guardrails, evals, audit trail) bez SaaS računa
 
 ## Kada odabrati LiteLLM
